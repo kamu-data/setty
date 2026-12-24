@@ -49,6 +49,8 @@ fn test_json_schema_combine_attrs() {
 fn test_json_schema_deprecaion() {
     #[derive(setty::Config)]
     struct Cfg {
+        // Intentionally covers the short `#[deprecated = ".."]` form without `since`
+        #[allow(clippy::deprecated_attributes_without_since)]
         #[deprecated = "Avoid"]
         a: Option<String>,
 

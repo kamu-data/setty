@@ -41,7 +41,7 @@ struct DatabaseCfgPostgres {
     user: String,
 
     /// Password
-    #[deprecated = "Avoid passing secrets via config"]
+    #[deprecated(since = "0.2.0", note = "Avoid passing secrets via config")]
     password: Option<String>,
 }
 

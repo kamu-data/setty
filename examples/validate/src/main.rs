@@ -48,7 +48,7 @@ fn main() -> color_eyre::Result<()> {
         .extract()
         .expect_err("Validation shoud fail");
 
-    println!("✗ Validation correctly failed:\n  {}", e);
+    println!("✗ Validation correctly failed:\n  {e}");
 
     // Invalid config
     let e = setty::Config::<AppConfig>::new()
@@ -61,7 +61,7 @@ fn main() -> color_eyre::Result<()> {
         .extract()
         .expect_err("Validation shoud fail");
 
-    println!("✗ Validation correctly failed:\n  {}", e);
+    println!("✗ Validation correctly failed:\n  {e}");
 
     Ok(())
 }

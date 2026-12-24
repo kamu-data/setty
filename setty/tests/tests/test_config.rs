@@ -128,7 +128,7 @@ fn test_config_ops() {
 fn test_config_reports_deprecated() {
     #[derive(setty::Config)]
     struct Cfg {
-        #[deprecated = "Avoid passing secrets via config"]
+        #[deprecated(since = "1.1.0", note = "Avoid passing secrets via config")]
         password: Option<String>,
 
         #[config(default)]
@@ -143,7 +143,7 @@ fn test_config_reports_deprecated() {
 
     #[derive(setty::Config, setty::Default)]
     struct A {
-        #[deprecated = "Works for deeply nested too"]
+        #[deprecated(since = "1.2.0", note = "Works for deeply nested too")]
         nested_password: Option<String>,
     }
 
@@ -151,9 +151,17 @@ fn test_config_reports_deprecated() {
 
     let on_deprecated = {
         let dep = deprecated.clone();
-        move |_: &[&str], reason: Option<&str>, _since: Option<&str>| {
-            (*dep.lock().unwrap()) = reason.map(str::to_string);
+        move |_: &[&str], reason: Option<&str>, since: Option<&str>| {
+            (*dep.lock().unwrap()) = Some((reason.map(str::to_string), since.map(str::to_string)));
         }
+    };
+
+    let take = || {
+        deprecated
+            .lock()
+            .unwrap()
+            .take()
+            .map(|(reason, since)| (reason.unwrap_or_default(), since.unwrap_or_default()))
     };
 
     setty::Config::<Cfg>::new()
@@ -161,7 +169,7 @@ fn test_config_reports_deprecated() {
         .extract()
         .unwrap();
 
-    assert_eq!((*deprecated.lock().unwrap()), None);
+    assert_eq!(take(), None);
 
     setty::Config::<Cfg>::new()
         .with_deprecation_clb(on_deprecated.clone())
@@ -170,10 +178,12 @@ fn test_config_reports_deprecated() {
         .unwrap();
 
     assert_eq!(
-        (*deprecated.lock().unwrap()).as_deref(),
-        Some("Avoid passing secrets via config")
+        take(),
+        Some((
+            "Avoid passing secrets via config".to_string(),
+            "1.1.0".to_string()
+        ))
     );
-    (*deprecated.lock().unwrap()) = None;
 
     setty::Config::<Cfg>::new()
         .with_deprecation_clb(on_deprecated)
@@ -187,10 +197,12 @@ fn test_config_reports_deprecated() {
         .unwrap();
 
     assert_eq!(
-        (*deprecated.lock().unwrap()).as_deref(),
-        Some("Works for deeply nested too")
+        take(),
+        Some((
+            "Works for deeply nested too".to_string(),
+            "1.2.0".to_string()
+        ))
     );
-    (*deprecated.lock().unwrap()) = None;
 }
 
 /////////////////////////////////////////////////////////////////////////////////////////
