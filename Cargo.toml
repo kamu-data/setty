@@ -13,7 +13,7 @@ default-members = ["setty", "setty-derive"]
 
 
 [workspace.package]
-version = "1.2.0"
+version = "1.3.0"
 edition = "2024"
 readme = "README.md"
 repository = "https://github.com/kamu-data/setty"
@@ -61,5 +61,5 @@ multiple_crate_versions = { level = "allow", priority = 1 }
 
 
 [workspace.dependencies]
-setty = { path = "setty", version = "1.0.0" }
-setty-derive = { path = "setty-derive", version = "1.0.0" }
+setty = { path = "setty", version = "1" }
+setty-derive = { path = "setty-derive", version = "1" }
