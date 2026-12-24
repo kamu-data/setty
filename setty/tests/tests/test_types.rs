@@ -1,7 +1,5 @@
 #![cfg(feature = "fmt-yaml")]
 
-use serde_json::json;
-
 /////////////////////////////////////////////////////////////////////////////////////////
 
 #[cfg(feature = "types-chrono")]
@@ -14,7 +12,7 @@ fn test_rfc3339() {
 
     //
     let cfg: Cfg = setty::Config::new()
-        .with_source(json!({
+        .with_source(serde_json::json!({
             "dt": "1996-12-19T16:39:57-08:00",
         }))
         .extract()

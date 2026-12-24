@@ -26,7 +26,7 @@ pub fn default_deprecation_clb(path: &[&str], reason: Option<&str>, since: Optio
     }
     if let Some(reason) = reason {
         s.push('\n');
-        write!(&mut s, "  {}", reason.replace("\n", "\n  ")).unwrap();
+        write!(&mut s, "  {}", reason.replace('\n', "\n  ")).unwrap();
     }
 
     eprintln!("{s}");
@@ -38,7 +38,7 @@ pub fn default_deprecation_clb(path: &[&str], reason: Option<&str>, since: Optio
 pub fn check_deprecated_fields(schema: &Value, value: &Value, clb: &OnDeprecatedClb) {
     let defs = &schema["$defs"];
     let mut path = Vec::new();
-    check_deprecated_fields_rec(&mut path, schema, value, defs, clb)
+    check_deprecated_fields_rec(&mut path, schema, value, defs, clb);
 }
 
 /////////////////////////////////////////////////////////////////////////////////////////

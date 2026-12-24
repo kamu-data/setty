@@ -7,7 +7,6 @@ publish = false
 
 [dependencies]
 color-eyre = { version = "0.6" }
-url = { version = "2", features = ["serde"] }
 setty = { workspace = true, features = [
     # These traits will be derived for all types
     "derive-clone",
@@ -30,3 +29,7 @@ setty = { workspace = true, features = [
     # Extra types support
     "types-duration-string",
 ] }
+
+
+[lints]
+workspace = true

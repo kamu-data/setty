@@ -80,7 +80,10 @@ pub fn derive(
     attr: proc_macro::TokenStream,
     item: proc_macro::TokenStream,
 ) -> proc_macro::TokenStream {
-    match derive::derive_impl(attr.into(), item.into()) {
+    match derive::derive_impl(
+        &proc_macro2::TokenStream::from(attr),
+        &proc_macro2::TokenStream::from(item),
+    ) {
         Ok(output) => proc_macro::TokenStream::from(output),
         Err(err) => err.to_compile_error().into(),
     }

@@ -3,8 +3,8 @@ name = "setty"
 description = "Opinionated configuration library."
 categories = { workspace = true }
 version = { workspace = true }
-homepage = { workspace = true }
 repository = { workspace = true }
+documentation = { workspace = true }
 authors = { workspace = true }
 readme = { workspace = true }
 license = { workspace = true }
@@ -93,14 +93,14 @@ chrono = { optional = true, version = "0.4", default-features = false, features 
 duration-string = { optional = true, version = "0.5", default-features = false, features = [
     "serde",
 ] }
-html-escape = { optional = true, version = "0.2", default-features = false }
+html-escape = { optional = true, version = "0.3", default-features = false }
 schemars = { optional = true, version = "1", default-features = false }
 secrecy = { optional = true, version = "0.10", default-features = false }
 serde_with = { optional = true, version = "3", default-features = false, features = [
     "macros",
 ] }
 serde_yaml = { optional = true, package = "serde_yaml_ng", version = "0.10", default-features = false }
-toml = { optional = true, version = "0.9", default-features = false, features = [
+toml = { optional = true, version = "1.2", default-features = false, features = [
     "std",
     "serde",
     "parse",
@@ -109,7 +109,7 @@ toml = { optional = true, version = "0.9", default-features = false, features = 
 url = { optional = true, version = "2", default-features = false, features = [
     "std",
 ] }
-validator = { optional = true, version = "0.20", default-features = false, features = [
+validator = { optional = true, version = "0.21", default-features = false, features = [
     "derive",
 ] }
 
@@ -120,3 +120,7 @@ tempfile = { version = "3", default-features = false }
 pretty_assertions = { version = "1", default-features = false, features = [
     "std",
 ] }
+
+
+[lints]
+workspace = true

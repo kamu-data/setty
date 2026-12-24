@@ -21,12 +21,9 @@ pub trait Combine {
 
 impl<T> Combine for Vec<T> {
     fn merge(lhs: &mut Value, rhs: Value) {
-        let mut rhs = match rhs {
-            Value::Array(v) => v,
-            _ => {
-                *lhs = rhs;
-                return;
-            }
+        let Value::Array(mut rhs) = rhs else {
+            *lhs = rhs;
+            return;
         };
         let Some(lhs) = lhs.as_array_mut() else {
             *lhs = rhs.into();
@@ -39,12 +36,9 @@ impl<T> Combine for Vec<T> {
 
 impl<T> Combine for std::collections::BTreeMap<String, T> {
     fn merge(lhs: &mut Value, rhs: Value) {
-        let rhs = match rhs {
-            Value::Object(v) => v,
-            _ => {
-                *lhs = rhs;
-                return;
-            }
+        let Value::Object(rhs) = rhs else {
+            *lhs = rhs;
+            return;
         };
         let Some(lhs) = lhs.as_object_mut() else {
             *lhs = rhs.into();

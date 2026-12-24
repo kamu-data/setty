@@ -152,7 +152,7 @@ fn test_config_reports_deprecated() {
     let on_deprecated = {
         let dep = deprecated.clone();
         move |_: &[&str], reason: Option<&str>, _since: Option<&str>| {
-            (*dep.lock().unwrap()) = reason.map(str::to_string)
+            (*dep.lock().unwrap()) = reason.map(str::to_string);
         }
     };
 

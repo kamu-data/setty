@@ -35,3 +35,7 @@ setty = { workspace = true, features = [
     "types-duration-string",
     "types-secrecy",
 ] }
+
+
+[lints]
+workspace = true

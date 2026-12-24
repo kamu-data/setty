@@ -33,3 +33,7 @@ setty = { workspace = true, features = [
     "types-duration-string",
     "types-url",
 ] }
+
+
+[lints]
+workspace = true

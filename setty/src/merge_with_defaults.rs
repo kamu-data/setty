@@ -82,7 +82,7 @@ fn merge_enum(name: &str, value: &mut Value, sch: &Value, defs: &Value) {
         return;
     };
 
-    merge_with_defaults(name, value, vsch, defs)
+    merge_with_defaults(name, value, vsch, defs);
 }
 
 /////////////////////////////////////////////////////////////////////////////////////////

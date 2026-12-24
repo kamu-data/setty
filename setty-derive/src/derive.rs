@@ -4,7 +4,7 @@ use quote::quote;
 
 /////////////////////////////////////////////////////////////////////////////////////////
 
-pub(crate) fn derive_impl(attr: TokenStream, item: TokenStream) -> syn::Result<TokenStream> {
+pub(crate) fn derive_impl(attr: &TokenStream, item: &TokenStream) -> syn::Result<TokenStream> {
     let derives = deduplicated_derives(attr)?;
 
     Ok(quote! {
@@ -15,7 +15,7 @@ pub(crate) fn derive_impl(attr: TokenStream, item: TokenStream) -> syn::Result<T
 
 /////////////////////////////////////////////////////////////////////////////////////////
 
-fn deduplicated_derives(attr: TokenStream) -> syn::Result<Vec<syn::Path>> {
+fn deduplicated_derives(attr: &TokenStream) -> syn::Result<Vec<syn::Path>> {
     let mut derives = Vec::new();
 
     let args: syn::Attribute = syn::parse_quote!(#[derive(#attr)]);
@@ -28,8 +28,7 @@ fn deduplicated_derives(attr: TokenStream) -> syn::Result<Vec<syn::Path>> {
             let _ = input.parse::<syn::Token![,]>();
         }
         Ok(())
-    })
-    .unwrap();
+    })?;
 
     let derives_config = derives.iter().any(|p| path_matches(p, "setty::Config"));
 

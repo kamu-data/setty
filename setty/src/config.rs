@@ -80,7 +80,12 @@ where
     ) -> Result<Value, ReadError> {
         let mut combined = Value::Object(Default::default());
 
-        for source in self.sources.iter().map(|b| b.as_ref()).chain(extra_source) {
+        for source in self
+            .sources
+            .iter()
+            .map(std::convert::AsRef::as_ref)
+            .chain(extra_source)
+        {
             let Some(new) = source.load()? else {
                 continue;
             };
@@ -202,10 +207,9 @@ where
     fn find_value(path: &str, data: Value) -> Option<Value> {
         let mut current = data;
 
-        for segment in path.split(".") {
-            let mut mamp = match current {
-                Value::Object(v) => v,
-                _ => return None,
+        for segment in path.split('.') {
+            let Value::Object(mut mamp) = current else {
+                return None;
             };
             let child = mamp.remove(segment)?;
             current = child;

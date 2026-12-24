@@ -3,7 +3,6 @@ name = "setty-derive"
 description = "Proc macros crate of the `setty` library."
 categories = { workspace = true }
 version = { workspace = true }
-homepage = { workspace = true }
 repository = { workspace = true }
 authors = { workspace = true }
 readme = { workspace = true }
@@ -46,5 +45,9 @@ case-enums-any = []
 
 [dependencies]
 proc-macro2 = { version = "1", default-features = false }
-syn = { version = "2" }
+syn = { version = "3" }
 quote = { version = "1", default-features = false }
+
+
+[lints]
+workspace = true

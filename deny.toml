@@ -1,3 +1,8 @@
+[graph]
+# Most of the dependencies are behind optional features - check them all
+all-features = true
+
+
 [bans]
 multiple-versions = "deny"
 
@@ -7,14 +12,38 @@ allow-wildcard-paths = true
 
 deny = []
 
-skip-tree = [
-    { name = "darling" }, # TODO: validator crate must upgrade
-    { name = "winnow" },  # TODO: toml crate must upgrade
+# Prefer `skip` over `skip-tree` to list every duplicate explicitly
+skip = [
+    # TODO: async-graphql-derive and validator_derive must upgrade to darling 0.24 (and syn 3)
+    { crate = "darling:^0.23" },
+    { crate = "darling_core:^0.23" },
+    { crate = "darling_macro:^0.23" },
+    { crate = "syn:^2" },
+    # TODO: psm (via async-graphql -> pest) must upgrade ar_archive_writer
+    { crate = "object:^0.39" },
+    # TODO: rustix (via async-graphql -> async-io) must upgrade errno
+    { crate = "windows-sys:^0.61" },
+    # TODO: backtrace (via color-eyre in examples) must upgrade
+    { crate = "windows-link:^0.2" },
 ]
 
 [licenses]
-allow = ["Apache-2.0", "MIT", "Unicode-3.0"]
+allow = [
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "MIT",
+    "Unicode-3.0",
+]
 private = { ignore = true }
+
+# TODO: Remove when a release with an SPDX `license` field is published
+# (fixed upstream in RonniSkansing/duration-string@79a75e7, but 0.5.3 only has `license-file`)
+[[licenses.clarify]]
+crate = "duration-string@0.5.3"
+expression = "MIT"
+license-files = []
 
 
 [sources]
@@ -27,7 +56,6 @@ yanked = "deny"
 unused-ignored-advisory = "deny"
 
 ignore = [
-    # proc-macro-error2 (unmaintained)
-    # https://rustsec.org/advisories/RUSTSEC-2026-0173
-    "RUSTSEC-2026-0173",
+    # TODO: Migrate `types-chrono` to `jiff` or `time` (breaking change)
+    { id = "RUSTSEC-2026-0543", reason = "chrono is unmaintained, but no replacement yet" },
 ]

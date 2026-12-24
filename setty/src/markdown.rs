@@ -124,7 +124,7 @@ fn write_struct(buf: &mut String, name: &str, schema: &Value) -> Result<(), std:
             )?;
         } else {
             unreachable!("Unsupported schema in {name}.{pname}:\n{psch}")
-        };
+        }
 
         // Default
         let null = serde_json::Value::Null;
@@ -146,7 +146,7 @@ fn write_struct(buf: &mut String, name: &str, schema: &Value) -> Result<(), std:
                     "<td><code class=\"language-json\">{escaped}</code></td>"
                 )?;
             }
-        };
+        }
 
         // Description
         let pdesc = psch
@@ -183,7 +183,7 @@ fn write_enum(buf: &mut String, name: &str, schema: &Value) -> Result<(), std::f
     writeln!(buf, "<thead><tr><th>Variants</th></tr></thead>")?;
     writeln!(buf, "<tbody>")?;
 
-    for variant in variants.iter() {
+    for variant in variants {
         let tag = variant["properties"][tag_property]["const"]
             .as_str()
             .unwrap();
@@ -200,7 +200,7 @@ fn write_enum(buf: &mut String, name: &str, schema: &Value) -> Result<(), std::f
     writeln!(buf, "</tbody>")?;
     writeln!(buf, "</table>")?;
 
-    for vsch in variants.iter() {
+    for vsch in variants {
         writeln!(buf)?;
         writeln!(buf)?;
 
@@ -249,7 +249,7 @@ fn write_basic_type_wrapper(
 /////////////////////////////////////////////////////////////////////////////////////////
 
 fn name_to_id(name: &str) -> String {
-    name.replace(":", "").to_lowercase()
+    name.replace(':', "").to_lowercase()
 }
 
 /////////////////////////////////////////////////////////////////////////////////////////

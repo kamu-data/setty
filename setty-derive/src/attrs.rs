@@ -42,6 +42,9 @@ impl syn::parse::Parse for Combine {
 /////////////////////////////////////////////////////////////////////////////////////////
 
 pub(crate) struct ConfigFieldOpts {
+    /// Tri-state: `None` - no default, `Some(None)` - use `Default::default()`,
+    /// `Some(Some(expr))` - explicit default value
+    #[allow(clippy::option_option)]
     pub default: Option<Option<syn::Expr>>,
     pub combine: Option<Combine>,
     pub validate: Option<proc_macro2::TokenStream>,
@@ -58,12 +61,11 @@ impl ConfigFieldOpts {
         }
     }
 
-    pub fn merge(&mut self, other: Self) -> syn::Result<()> {
+    pub fn merge(&mut self, other: Self) {
         self.default = other.default;
         self.combine = other.combine;
         self.validate = other.validate;
         self.span = other.span;
-        Ok(())
     }
 
     pub fn extract_from(field: &mut syn::Field) -> syn::Result<Self> {
@@ -77,10 +79,10 @@ impl ConfigFieldOpts {
     pub fn parse_from(field: &syn::Field) -> syn::Result<Self> {
         let mut opts = Self::new(proc_macro2::Span::call_site());
 
-        for attr in field.attrs.iter() {
+        for attr in &field.attrs {
             if attr.path().is_ident("config") {
                 let more_opts = Self::parse(attr)?;
-                opts.merge(more_opts)?;
+                opts.merge(more_opts);
             }
         }
 
@@ -111,7 +113,7 @@ impl ConfigFieldOpts {
 
                     opts.default = Some(Some(expr));
                 } else {
-                    opts.default = Some(None)
+                    opts.default = Some(None);
                 }
             } else if meta.path.is_ident("default_str") {
                 let lit: syn::LitStr = meta.value()?.parse()?;
@@ -156,7 +158,7 @@ impl DeprecationOpts {
     }
 
     pub fn parse_from(field: &syn::Field) -> syn::Result<Option<Self>> {
-        for attr in field.attrs.iter() {
+        for attr in &field.attrs {
             if attr.path().is_ident("deprecated") {
                 return Ok(Some(Self::parse(attr)?));
             }
@@ -208,23 +210,21 @@ impl SerdeTypeOpts {
         Self { tag: None, span }
     }
 
-    fn merge(&mut self, other: Self) -> syn::Result<()> {
+    fn merge(&mut self, other: Self) {
         self.span = other.span;
 
         if other.tag.is_some() {
             self.tag = other.tag;
         }
-
-        Ok(())
     }
 
     pub fn parse(attrs: &[syn::Attribute]) -> syn::Result<Self> {
         let mut opts = Self::new(proc_macro2::Span::call_site());
 
-        for attr in attrs.iter() {
+        for attr in attrs {
             if attr.path().is_ident("serde") {
                 let more_opts = Self::parse_from(attr)?;
-                opts.merge(more_opts)?;
+                opts.merge(more_opts);
             }
         }
 
@@ -265,7 +265,7 @@ impl SerdeFieldOpts {
         }
     }
 
-    pub fn merge(&mut self, mut other: Self) -> syn::Result<()> {
+    pub fn merge(&mut self, mut other: Self) {
         self.span = other.span;
 
         if other.rename.is_some() {
@@ -273,17 +273,15 @@ impl SerdeFieldOpts {
         }
 
         self.alias.append(&mut other.alias);
-
-        Ok(())
     }
 
     pub fn parse(attrs: &[syn::Attribute]) -> syn::Result<Self> {
         let mut opts = Self::new(proc_macro2::Span::call_site());
 
-        for attr in attrs.iter() {
+        for attr in attrs {
             if attr.path().is_ident("serde") {
                 let more_opts = Self::parse_from(attr)?;
-                opts.merge(more_opts)?;
+                opts.merge(more_opts);
             }
         }
 

@@ -17,7 +17,7 @@
 //!
 //! You may also need features beyond parsing:
 //! - Documentation generation
-//! - JSONSchema generation *(e.g. for Helm chart values validation)*
+//! - `JSONSchema` generation *(e.g. for Helm chart values validation)*
 //! - Auto-completion in CLI
 //! - Deprecation mechanism
 //! - Per-field combine strategies *(e.g. keep first value, replace with latest, merge arrays)*

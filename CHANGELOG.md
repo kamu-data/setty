@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+### Changed
+- Upgraded dependencies: `syn` to `3`, `toml` to `1.2`, `validator` to `0.21`, `html-escape` to `0.3`
+### Fixed
+- Malformed `#[setty::derive(...)]` arguments now produce a compile error instead of a proc macro panic
+
 ## [1.2.0] - 2026-05-20
 ### Added
 - Initial support for `derive-async-graphql`, currently only for external types

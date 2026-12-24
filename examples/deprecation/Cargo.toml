@@ -7,7 +7,6 @@ publish = false
 
 [dependencies]
 color-eyre = { version = "0.6" }
-url = { version = "2", features = ["serde"] }
 secrecy = { version = "0.10", features = ["serde"] }
 
 # NOTE: Not deriving Eq/Serialize because of use of `SecretString`
@@ -35,3 +34,7 @@ setty = { workspace = true, features = [
     "types-duration-string",
     "types-secrecy",
 ] }
+
+
+[lints]
+workspace = true
