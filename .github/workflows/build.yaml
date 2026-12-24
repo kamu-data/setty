@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: actions-rust-lang/setup-rust-toolchain@v1
+      - uses: actions-rust-lang/setup-rust-toolchain@v2
         with:
           components: rustfmt, clippy
       - name: cargo fmt --check
@@ -37,7 +37,7 @@ jobs:
   #   runs-on: ubuntu-latest
   #   steps:
   #     - uses: actions/checkout@v7
-  #     - uses: actions-rust-lang/setup-rust-toolchain@v1
+  #     - uses: actions-rust-lang/setup-rust-toolchain@v2
   #       with:
   #         toolchain: nightly
   #     - uses: taiki-e/install-action@v2
@@ -54,7 +54,7 @@ jobs:
       NEXTEST_FLAGS: -p setty --all-features
     steps:
       - uses: actions/checkout@v7
-      - uses: actions-rust-lang/setup-rust-toolchain@v1
+      - uses: actions-rust-lang/setup-rust-toolchain@v2
       - uses: swatinem/rust-cache@v2
         with:
           cache-on-failure: true
