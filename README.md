@@ -1,4 +1,4 @@
-# setty
+# setty <!-- omit in toc -->
 `setty` is a composable configuration crate.
 
 It can be used by **applications** to:
@@ -8,6 +8,22 @@ It can be used by **applications** to:
 - Edit config with CLI completions.
 
 And by **libraries** to define **reusable** config types without needing to anticipate format and style preferences that different applications using the library may choose for their configs.
+
+## Table of Contents <!-- omit in toc -->
+- [Motivation](#motivation)
+- [Proposed Solution](#proposed-solution)
+  - [Known Alternatives](#known-alternatives)
+- [Usage Examples](#usage-examples)
+- [API](#api)
+  - [Derive Macros](#derive-macros)
+  - [Proc Macros](#proc-macros)
+  - [Field Attributes](#field-attributes)
+  - [Interaction with other attributes](#interaction-with-other-attributes)
+- [Limitations and Future Ideas](#limitations-and-future-ideas)
+- [Comparisons](#comparisons)
+  - [`config` (aka `config-rs`) and `figment`](#config-aka-config-rs-and-figment)
+  - [`confique`](#confique)
+  - [`schematic`](#schematic)
 
 ## Motivation
 Popular configuration crates like `config` and `figment` deal with **reading** and **merging** values from multiple sources. They leave it up to you to handle **parsing** using `serde` derives.
@@ -216,3 +232,37 @@ These arguments can be specified in `#[config(...)]` field attribute:
 - Provide less verbose default syntax like `user: String = "root"` when/if the syntax is [stabilized](https://github.com/rust-lang/rust/issues/132162)
   - Currently it's not possible to support this even with a proc macro because how `rustc` rushes to parse the struct definition before handing it over to attribute macro
 - Ability to provide example values that will appear in JSON Schema and Markdown
+- Track value provenance (which file or env var every value came from) to point at the exact source in errors, like `figment` does
+
+## Comparisons
+The key difference from the crates below is **composability**: in `setty` the **application** picks the derives, naming conventions, and formats via crate features, and they apply to config types in **all crates** of the dependency tree. As a result library config types can be embedded as-is, without wrappers or mapping code, and the entire config tree stays consistent and uses app's preferred conventions.
+
+### [`config`](https://crates.io/crates/config) (aka `config-rs`) and [`figment`](https://crates.io/crates/figment)
+Both load and merge values from multiple sources, but leave config types to plain `serde` derives you write yourself, with all the pitfalls described in [Motivation](#motivation).
+
+Since they only deal with values and never see your config types, they can't generate JSON Schema or documentation for them. `setty` does both from the same type definitions and docstrings, so your schema and docs never drift from the code. This makes configs easy to use in the wider ecosystem, e.g. in a Helm chart you can ship the generated `values.schema.json` to have Helm validate user-provided values on install, and include the generated Markdown as a reference of all config options in the chart's docs.
+
+Merge behavior there is chosen **per source** (e.g. `figment`'s `merge` vs `admerge`), while `setty` chooses it **per field** via `#[config(combine(...))]`. We think merging is a property of the data, not of the source: a list of plugins should be appended to, while a list of replica hosts should be replaced, no matter which file they came from.
+
+`figment` also tracks which source every value came from and points at it in errors. `setty` does not have this yet (see [ideas](#limitations-and-future-ideas)).
+
+### [`confique`](https://crates.io/crates/confique)
+Also provides a `Config` derive with inline defaults, env vars, and validation, so it's closest in spirit. The differences:
+- **Merging**: `confique` generates partial "layer" types and fills missing fields from lower-priority layers, so nested configs must be marked with `#[config(nested)]` and collections are always replaced. `setty` merges sources as JSON values before deserializing once into your type - any `serde` type works as a field without annotations, there are no generated shadow types to think about, and collections can be merged per field.
+- **Env vars**: `confique` maps env vars to fields via explicit per-field `#[config(env = "...")]`. `setty` maps a prefix onto the config tree, so **any** field (including nested objects and lists) can be overridden in a deployment without the author anticipating it.
+- **Generation**: `confique` generates commented config templates (TOML, YAML, JSON5). `setty` generates JSON Schema, which enables validation and auto-completion in editors and tools like Helm, and Markdown reference docs.
+
+### [`schematic`](https://crates.io/crates/schematic)
+The most feature-rich alternative, with a broad overlap: a `Config` derive, defaults, per-field merge strategies, validation, env vars, and JSON Schema generation.
+
+It also offers things `setty` doesn't:
+- `extends` - configs that inherit from other files or URLs
+- TypeScript type generation and config templates
+- Additional formats like Pkl
+
+Choose it if you need these.
+
+Where `setty` differs by design:
+- **Builds on the ecosystem**: `schematic` uses its own attributes, validation rules, and schema generator. `setty` delegates to `serde`, `schemars`, and `validator` - their attributes keep working, there is little new to learn, and improvements in those crates benefit you directly.
+- **Merging**: like `confique`, `schematic` generates partial types, and nested configs must be marked with `#[setting(nested)]`. `setty` merges sources as JSON values instead, for the same reasons described above.
+- **Composability**: each `schematic` config type fixes its own derives and conventions, while in `setty` they are chosen once by the application for the whole dependency tree.
