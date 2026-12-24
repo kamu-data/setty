@@ -36,3 +36,54 @@ fn test_rfc3339() {
 }
 
 /////////////////////////////////////////////////////////////////////////////////////////
+
+#[cfg(feature = "types-jiff")]
+#[test]
+fn test_jiff_timestamp() {
+    #[derive(setty::Config)]
+    struct Cfg {
+        ts: setty::types::Timestamp,
+    }
+
+    //
+    let cfg: Cfg = setty::Config::new()
+        .with_source(serde_json::json!({
+            "ts": "1996-12-19T16:39:57-08:00",
+        }))
+        .extract()
+        .unwrap();
+
+    assert_eq!(
+        *cfg.ts.as_jiff(),
+        jiff::Timestamp::from_second(851_042_397).unwrap(),
+    );
+
+    // Offset is normalized to UTC
+    pretty_assertions::assert_eq!(
+        serde_json::to_value(&cfg).unwrap(),
+        serde_json::json!({"ts": "1996-12-20T00:39:57Z"}),
+    );
+
+    // Sub-second precision is preserved
+    let cfg: Cfg = setty::Config::new()
+        .with_source(serde_json::json!({
+            "ts": "1996-12-20T00:39:57.123Z",
+        }))
+        .extract()
+        .unwrap();
+
+    pretty_assertions::assert_eq!(
+        serde_json::to_value(&cfg).unwrap(),
+        serde_json::json!({"ts": "1996-12-20T00:39:57.123Z"}),
+    );
+
+    // Invalid values are rejected
+    let res = setty::Config::<Cfg>::new()
+        .with_source(serde_json::json!({
+            "ts": "1996-12-20",
+        }))
+        .extract();
+    assert!(res.is_err());
+}
+
+/////////////////////////////////////////////////////////////////////////////////////////

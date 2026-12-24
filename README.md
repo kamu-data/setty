@@ -142,6 +142,7 @@ setty = { version = "*", features = [
     "types-bytesize",
     "types-chrono",
     "types-duration-string",
+    "types-jiff",
     "types-url",
 ] }
 ```

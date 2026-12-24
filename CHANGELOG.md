@@ -5,6 +5,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Added
+- New `types-jiff` feature with `setty::types::Timestamp` type - a `jiff`-based alternative to `chrono`-based `setty::types::DateTime`, as `chrono` is [no longer maintained](https://rustsec.org/advisories/RUSTSEC-2026-0543)
 ### Changed
 - Upgraded dependencies: `syn` to `3`, `toml` to `1.2`, `validator` to `0.21`, `html-escape` to `0.3`
 ### Fixed

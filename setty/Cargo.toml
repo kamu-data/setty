@@ -60,6 +60,7 @@ types-bigdecimal = ["schemars/bigdecimal04", "dep:bigdecimal"]
 types-bytesize = ["dep:bytesize"]
 types-chrono = ["schemars/chrono04", "dep:chrono"]
 types-duration-string = ["dep:duration-string"]
+types-jiff = ["dep:jiff"]
 types-secrecy = ["dep:secrecy"]
 types-url = ["schemars/url2", "dep:url"]
 
@@ -94,6 +95,9 @@ duration-string = { optional = true, version = "0.5", default-features = false, 
     "serde",
 ] }
 html-escape = { optional = true, version = "0.3", default-features = false }
+jiff = { optional = true, version = "1", default-features = false, features = [
+    "std",
+] }
 schemars = { optional = true, version = "1", default-features = false }
 secrecy = { optional = true, version = "0.10", default-features = false }
 serde_with = { optional = true, version = "3", default-features = false, features = [

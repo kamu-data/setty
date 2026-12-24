@@ -136,8 +136,10 @@
 //!     "gen-markdown",
 //!     # Extra types support
 //!     "types-bigdecimal",
+//!     "types-bytesize",
 //!     "types-chrono",
 //!     "types-duration-string",
+//!     "types-jiff",
 //!     "types-url",
 //! ] }
 //! ```
